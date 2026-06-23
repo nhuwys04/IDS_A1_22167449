@@ -70,4 +70,9 @@ Comment:
 
 Overall Height considered the strongest predictor because it has the largest absolute correlation with Heating Load. Besides, Orientation is considered to have essentially no linear relationship because its correlation coefficient is very close to zero.
 
+## c) Bias - variance
 
+In this dataset, if I built a model using only the strongest predictor, I would expect high bias and low variance. 
+\
+
+Because this is a simple model with only one predictor, it is less sensitive to changes in the data, resulting in low variance. Heating Load depends on multiple predictors. Although the strongest predictor, Overall Height, has the strongest correlation with Heating Load, other predictors such as Relative Compactness also show meaningful relationships with the response. Ignoring other variables makes the model too simple and unable to capture all important patterns in the data, leading to high bias.
