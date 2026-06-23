@@ -22,6 +22,7 @@ energy <- read.csv("energy_homes.csv")
 #Read data
 dim(energy)
 str(energy)
+summary(energy)
 
 # Check if there are any mising values in each column
 colSums(is.na(energy))
@@ -34,4 +35,39 @@ The dataset:
 - 12 columns (variables)
 
 - confirmed no missing values
+
+## b) Matrix
+
+Scatterplot matrix
+```{r}
+pairs(energy[, -1], panel = panel.smooth, gap = 0.6)
+```
+
+
+```{r}
+corr <- cor(energy[, -1])
+
+heatmap(corr,
+        symm = TRUE,
+        cexRow = 0.8,
+        cexCol = 0.8)
+```
+
+\newpage
+
+Correlation matrix
+```{r}
+corr_matrix <- round(cor(energy[, -1])[,"heating_load"], 4)
+corr_matrix
+```
+
+Comment:
+
+- Overall Height has the strongest positive linear relationship with Heating Load: r = 0.6466
+
+- Orientation virtually have no linear relationship with Heating Load: r = 0.0093
+
+
+Overall Height considered the strongest predictor because it has the largest absolute correlation with Heating Load. Besides, Orientation is considered to have essentially no linear relationship because its correlation coefficient is very close to zero.
+
 
