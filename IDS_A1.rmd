@@ -11,3 +11,6 @@ knitr::opts_chunk$set(echo = TRUE)
 ```
 
 # \textcolor{blue}{Question 1 - Regression}
+
+## \textcolor{cyan}{1.1 Exploration and data thinking}
+
