@@ -1,0 +1,12 @@
+---
+title: "IDS_A1"
+author: "Nguyen Ngoc Nhu Y - 22167449"
+output:
+  pdf_document:
+    latex_engine: xelatex
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
