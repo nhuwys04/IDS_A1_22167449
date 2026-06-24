@@ -87,14 +87,38 @@ model1 <- lm(heating_load ~ relative_compactness, data = energy)
 summary(model1)
 ```
 
-- Slope ($β$) = -55.906
+- Estimated Slope ($\widehat{β}$) = -55.906
 
-- Intercept ($α$) = 130.871
+- Estimated Intercept ($\widehat{α}$) = 130.871
 
 Model Equation:
 
-$$\widehat{Y} = \widehat{α} + \widehat{β} * x$$
-
 $$\widehat{heating\_load} = \widehat{α} + \widehat{β} * relative\_compactness$$
-
 $$\widehat{heating\_load} = 130.871 - 55.906 * relative\_compactness$$
+
+### ii) Hypotheses
+
+- **Null (H0)**: There is **no linear relationship** between relative_compactness and heating_load $β$ = 0
+
+- **Alternative (H1)**: There is **a linear relationship** between relative_compactness and heating_load $β ≠$ 0
+\
+
+From the results output:
+
+- t-value: -16.85
+
+- p-value: < 2.2e-16
+
+\newpage
+Conclusion: p-value < significant level (0.00 < 0.05)
+
+=> Reject H0
+
+=> Relative Compactness is a statistically significant predictor of Heating Load
+\
+
+Interpretation: 
+
+- The estimated slope is ($\widehat{β}$) = -55.906. This means that for every one-unit increase in Relative Compactness, the predicted Heating Load decreases by approximately 55.906 units on average.
+
+
