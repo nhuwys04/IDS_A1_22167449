@@ -282,4 +282,42 @@ Interpretation:
 
 The interaction coefficient is positive (0.050985), suggesting that as glazing_area increases, the impact of wall_area on heating_load becomes stronger.
 
-Physically, this means that the relationship between wall area and heating demand is influenced by the amount of glazing in the building. Buildings with larger glazing areas may experience different heat-loss characteristics, causing wall area to have a greater effect on heating_load.
+Physically, the relationship between wall area and heating demand is influenced by the amount of glazing in the building. Buildings with larger glazing areas may experience different heat-loss characteristics, causing wall area to have a greater effect on heating_load.
+
+### c) Assumption
+```{r}
+par(mfrow=c(2,2))
+plot(modelB)
+```
+
+Residuals vs Fitted: The residuals are randomly scattered around zero with no strong systematic pattern.
+
+Normal Q-Q: Most points lie close to the reference line, with only small deviations at the tails.
+
+Scale-Location: The spread of residuals is relatively constant across fitted values and the red trend line is approximately horizontal. 
+
+Residuals vs Leverage: There is no strong evidence of highly influential observations. Most observations have low leverage and appear well within acceptable ranges.
+\
+
+Comment:
+
+Model B shows no major violations of the regression assumptions. Minor deviations from normality and a few potential outliers are present, but they are unlikely to substantially affect the model's predictions. Therefore, the model appears suitable for prediction and interpretation.
+
+\newpage
+### d) Compare model A and model B
+
+| Metric                  | Model A | Model B |
+| ----------------------- | ------: | ------: |
+| Adjusted R²             |  0.9121 |  0.9130 |
+| Residual Standard Error |   3.270 |   3.254 |
+
+
+Model B performs slightly better than Model A, as it explains a marginally greater proportion of the variation in heating_load and produces slightly smaller prediction errors.
+\
+
+Recommendation: Model B 
+
+The performance difference between the two models is small. However, Model B is recommended because it provides slightly more accurate heating-load predictions and accounts for the combined effect of wall area and glazing area. This makes the model more informative and better able to represent real building characteristics, while still remaining relatively simple to use.
+
+
+
