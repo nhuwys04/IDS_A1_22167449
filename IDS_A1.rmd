@@ -174,3 +174,49 @@ Comment:
 
 Overall, there are no major violations of the regression assumptions. Although there are minor deviations from normality and a few potential outliers, they do not appear to significantly affect the model. Therefore, the simple linear regression model is reasonably appropriate for this analysis.
 
+### vi) Polynomial regressions
+
+```{r}
+sort(unique(energy$glazing_area))
+length(unique(energy$glazing_area))
+```
+
+The task requests polynomial models of orders 1 through 5. Howerver, the predictor glazing_area contains only 4 unique values (0.00, 0.10, 0.25, and 0.40). Therefore, polynomial models of degree 4 and 5 cannot be fitted using poly() (the polynomial degree must be less than the number of unique predictor values).
+ 
+=> Only polynomial models of degrees 1 to 3 are compared
+
+```{r}
+adj_r2 <- numeric(3)
+
+for(i in 1:3){
+  model <- lm(heating_load ~ poly(glazing_area, i), data = energy)
+  adj_r2[i] <- summary(model)$adj.r.squared
+}
+
+adj_r2
+```
+
+```{r}
+aic <- numeric(3)
+
+for(i in 1:3){
+  model <- lm(
+    heating_load ~ poly(glazing_area, i),
+    data = energy
+  )
+
+  aic[i] <- AIC(model)
+}
+
+aic
+```
+
+- Degree 1: 0.0207
+
+- Degree 2: 0.0579
+
+- Degree 3: 0.0567
+
+The degree 2 polynomial model would be retained
+
+Among the polynomial models, the degree 2 model performed best. Its adjusted $R²$ increased substantially from 0.0207 to 0.0579 compared with the degree 1 model, indicating that the quadratic term improved the model fit. The degree 3 model was more complex but did not provide any further improvement, as its adjusted $R²$ decreased to 0.0567. Therefore, among the models considered, the degree 2 is the most fitted.
