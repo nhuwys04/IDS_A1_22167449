@@ -223,4 +223,40 @@ Among the polynomial models, the degree 2 model performed best. Its adjusted $RÂ
 
 ## \textcolor{cyan}{1.3 Multiple regression and an interaction}
 
+### a) Model A
+
+```{r}
+full_model <- lm(heating_load ~ . - home_id, data = energy
+)
+summary(full_model)
+```
+
+- glazing_distribution: p-value = 0.1773
+
+- window_age: p-value = 0.8577
+
+=> Both p-values are greater than 0.05
+
+=> Insignificant at the 5% level
+
+\newpage
+```{r}
+# Refit model after removing glazing_distribution & window_age
+# Model A
+
+modelA <- lm(
+  heating_load ~
+    relative_compactness +
+    surface_area +
+    wall_area +
+    roof_area +
+    overall_height +
+    orientation +
+    glazing_area +
+    wall_insul_rating,
+  data = energy
+)
+
+summary(modelA)
+```
 
