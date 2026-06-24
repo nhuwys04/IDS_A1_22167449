@@ -256,7 +256,30 @@ modelA <- lm(
     wall_insul_rating,
   data = energy
 )
-
 summary(modelA)
 ```
 
+\newpage
+### b) Model B
+```{r}
+# Model B
+modelB <- lm(heating_load ~
+    relative_compactness + surface_area + wall_area + roof_area + overall_height +
+    orientation + glazing_area + wall_insul_rating + wall_area:glazing_area, data = energy
+)
+summary(modelB)
+```
+
+From the output:
+
+- p-value: 0.0035
+
+=> P-value of interaction term wall_area:glazing_area is less than 0.05
+
+=> The interaction is statistically significant.
+
+Interpretation:
+
+The interaction coefficient is positive (0.050985), suggesting that as glazing_area increases, the impact of wall_area on heating_load becomes stronger.
+
+Physically, this means that the relationship between wall area and heating demand is influenced by the amount of glazing in the building. Buildings with larger glazing areas may experience different heat-loss characteristics, causing wall area to have a greater effect on heating_load.
