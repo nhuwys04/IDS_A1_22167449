@@ -77,4 +77,24 @@ In this dataset, if I built a model using only the strongest predictor, I would 
 
 Because this is a simple model with only one predictor, it is less sensitive to changes in the data, resulting in low variance. Heating Load depends on multiple predictors. Although the strongest predictor, Overall Height, has the strongest correlation with Heating Load, other predictors such as Relative Compactness also show meaningful relationships with the response. Ignoring other variables makes the model too simple and unable to capture all important patterns in the data, leading to high bias.
 
+\newpage
+
 ## \textcolor{cyan}{1.2 Simple linear and polynomial regression}
+
+### i) Simple linear regression
+```{r}
+model1 <- lm(heating_load ~ relative_compactness, data = energy)
+summary(model1)
+```
+
+- Slope ($β$) = -55.906
+
+- Intercept ($α$) = 130.871
+
+Model Equation:
+
+$$\widehat{Y} = \widehat{α} + \widehat{β} * x$$
+
+$$\widehat{heating\_load} = \widehat{α} + \widehat{β} * relative\_compactness$$
+
+$$\widehat{heating\_load} = 130.871 - 55.906 * relative\_compactness$$
