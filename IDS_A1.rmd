@@ -327,9 +327,10 @@ $$ Student\ ID: 22167449 $$
 D <- 449
 set.seed(D)
 ```
+=> D = 449
 
-### a)
-
+### a) Cross - validation
+D = 449
 ```{r}
 
 library(boot)
@@ -380,6 +381,40 @@ set.seed(449)
 cv.glm(energy, modelB_glm, K = 10)$delta
 ```
 
-- The estimated test MSE for Model A: 10.86235.
+- The estimated test MSE for Model A: 10.86235
 
-- The estimated test MSE for Model B: 10.76552.
+- The estimated test MSE for Model B: 10.76552
+
+### b) 
+
+As noted in Question 1.2 vi), glazing_area contains only 4 unique values. Therefore, polynomial models of degree 4 and 5 cannot be fitted using poly(), so 10-fold cross-validation was applied only to degrees 1 to 3.
+
+```{r}
+D <- 449
+set.seed(D)
+
+cv_poly <- numeric(3)
+for(i in 1:3){
+  poly_model <- glm(heating_load ~ poly(glazing_area, i), data = energy)
+  cv_poly[i] <- cv.glm(energy, poly_model, K = 10)$delta[1]
+}
+cv_poly
+```
+
+The 10-fold cross-validation MSE values are:
+
+- Degree 1: 119.7000
+
+- Degree 2: 115.1073
+
+- Degree 3: 114.8318
+
+=> The lowest CV MSE is obtained by the degree 3 model
+
+=> Cross-validation selects the degree 3 polynomial model
+\
+
+This does not fully agree with the earlier choice based on adjusted $R²$, where degree 2 was selected.
+
+The adjusted $R²$ criterion selected the degree 2 model because it provided the best balance between model fit and complexity. The 10-fold cross-validation selected the degree 3 model because it achieved the lowest estimated test MSE. This occurs because adjusted $R²$ evaluates how well the model fits the observed data, whereas cross-validation evaluates how well the model is expected to perform on new unseen data. 
+
