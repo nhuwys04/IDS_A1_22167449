@@ -132,3 +132,12 @@ We are 95% confident that the slope coefficient lies between -62.419 and -49.393
 \
 
 The confidence interval is relatively narrow, indicating that the slope estimate is reasonably precise. Therefore, the effect of Relative Compactness on Heating Load can be estimated with a good level of confidence.
+
+### iv) RSE and R_squared
+
+- Residual standard error (RSE): 9.428
+
+- Multiple R-squared ($R^2$):  0.2704 (27.04%)
+
+Relative Compactness alone explains 27.04% of the variation in Heating Load, while the remaining 72.96% is explained by other factors and random variation
+
