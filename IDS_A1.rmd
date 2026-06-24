@@ -217,6 +217,10 @@ aic
 
 - Degree 3: 0.0567
 
-The degree 2 polynomial model would be retained
+=> The degree 2 polynomial model would be retained
 
-Among the polynomial models, the degree 2 model performed best. Its adjusted $R²$ increased substantially from 0.0207 to 0.0579 compared with the degree 1 model, indicating that the quadratic term improved the model fit. The degree 3 model was more complex but did not provide any further improvement, as its adjusted $R²$ decreased to 0.0567. Therefore, among the models considered, the degree 2 is the most fitted.
+Among the polynomial models, the degree 2 model performed best. Its adjusted $R²$ increased substantially from 0.0207 to 0.0579 compared with the degree 1 model, indicating that the quadratic term improved the model fit. The degree 3 model was more complex but did not provide any further improvement, as its adjusted $R²$ decreased to 0.0567. In concluded, among the models considered, the degree 2 is the most fitted.
+
+## \textcolor{cyan}{1.3 Multiple regression and an interaction}
+
+
