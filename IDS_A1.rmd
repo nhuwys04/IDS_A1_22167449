@@ -137,7 +137,40 @@ The confidence interval is relatively narrow, indicating that the slope estimate
 
 - Residual standard error (RSE): 9.428
 
-- Multiple R-squared ($R^2$):  0.2704 (27.04%)
+- Multiple R-squared ($R^2$):  0.2704 = 27.04%
 
 Relative Compactness alone explains 27.04% of the variation in Heating Load, while the remaining 72.96% is explained by other factors and random variation
+
+\newpage
+### v) 
+```{r}
+par(mfrow=c(2,2))
+plot(model1)
+par(mfrow=c(1,1))
+```
+
+\newpage
+```{r}
+par(mfrow=c(2,2))
+plot(model1)
+```
+
+Residuals vs Fitted:
+
+The residuals are randomly scattered around zero with no clear pattern, suggesting that the linearity assumption is reasonably satisfied.
+\
+
+Normal Q-Q:
+
+Most points lie close to the reference line, with slight deviations at the tails. This indicates a minor departure from normality, but no serious violation.
+\
+
+Scale-Location:
+
+The red trend line is approximately horizontal and the spread of residuals is relatively constant, suggesting that the homoscedasticity assumption is reasonably satisfied.
+\
+
+Comment:
+
+Overall, there are no major violations of the regression assumptions. Although there are minor deviations from normality and a few potential outliers, they do not appear to significantly affect the model. Therefore, the simple linear regression model is reasonably appropriate for this analysis.
 
