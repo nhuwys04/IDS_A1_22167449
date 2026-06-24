@@ -319,4 +319,67 @@ Recommendation: Model B
 
 The performance difference between the two models is small. However, Model B is recommended because it provides slightly more accurate heating-load predictions and accounts for the combined effect of wall area and glazing area. This makes the model more informative and better able to represent real building characteristics, while still remaining relatively simple to use.
 
-## \textcolor{cyan}{1.3 Multiple regression and an interaction}
+## \textcolor{cyan}{1.4 Honest model comparison by cross-validation}
+
+$$ Student\ ID: 22167449 $$
+
+```{r}
+D <- 449
+set.seed(D)
+```
+
+### a)
+
+```{r}
+
+library(boot)
+
+set.seed(449)
+cv.glm(energy, modelA, K = 10)$delta
+
+set.seed(449)
+cv.glm(energy, modelB, K = 10)$delta
+```
+
+```{r}
+modelA_glm <- glm(
+  heating_load ~
+    relative_compactness +
+    surface_area +
+    wall_area +
+    roof_area +
+    overall_height +
+    orientation +
+    glazing_area +
+    wall_insul_rating,
+  data = energy
+)
+
+modelB_glm <- glm(
+  heating_load ~
+    relative_compactness +
+    surface_area +
+    wall_area +
+    roof_area +
+    overall_height +
+    orientation +
+    glazing_area +
+    wall_insul_rating +
+    wall_area:glazing_area,
+  data = energy
+)
+```
+
+```{r}
+library(boot)
+
+set.seed(449)
+cv.glm(energy, modelA_glm, K = 10)$delta
+
+set.seed(449)
+cv.glm(energy, modelB_glm, K = 10)$delta
+```
+
+- The estimated test MSE for Model A: 10.86235.
+
+- The estimated test MSE for Model B: 10.76552.
