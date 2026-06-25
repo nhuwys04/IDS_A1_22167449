@@ -426,4 +426,7 @@ Taking my work for the example, Based on adjusted $R²$, the model fit improved 
 
 However, the 10-fold cross-validation results showed that the estimated test MSE continued to decrease from 119.7000 (degree 1) to 115.1073 (degree 2) to 114.8318 (degree 3). We can see that although the degree 3 model did not achieve the best fit on the training data, it was expected to perform slightly better on unseen data.
 
+\newpage
 # \textcolor{blue}{Question 2 - Classification}
+
+## \textcolor{cyan}{2.1 Cleaning and splitting}
