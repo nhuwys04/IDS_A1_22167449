@@ -492,3 +492,24 @@ The dataset is reasonably balanced, with 57.06% of learners not completing the c
 \
 
 Class balance is important because a severely imbalanced dataset can produce misleadingly high accuracy if a classifier predicts only the majority class. If the class proportions are reasonably balanced, evaluation measures such as the confusion matrix, accuracy, sensitivity, and specificity are more informative for assessing model performance.
+
+### Personalised split
+
+$$ Student\ ID: 22167449 $$
+
+```{r}
+# Set personalised random seed
+D <- 449
+set.seed(D)
+
+# Create an 80% training - 20% test split
+train_index <- sample(1:nrow(learners), 0.8 * nrow(learners))
+train <- learners[train_index, ]
+test <- learners[-train_index, ]
+```
+
+```{r}
+dim(train)
+dim(test)
+```
+
