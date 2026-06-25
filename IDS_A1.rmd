@@ -430,3 +430,34 @@ However, the 10-fold cross-validation results showed that the estimated test MSE
 # \textcolor{blue}{Question 2 - Classification}
 
 ## \textcolor{cyan}{2.1 Cleaning and splitting}
+
+### a) Read data
+```{r}
+#Load data
+uncleaned_learners <- read.csv("learners.csv")
+
+#Read data
+str(uncleaned_learners)
+
+# Check if there are any mising values in each column
+colSums(is.na(uncleaned_learners))
+
+# Total missing values
+sum(is.na(uncleaned_learners))
+```
+
+```{r}
+# Remove rows have missing values
+learners <- na.omit(uncleaned_learners)
+
+# Check data
+sum(is.na(learners))
+```
+
+The dataset contains 20 missing values in 2 columns: 
+
+- quiz_avg: 12
+
+- logins_per_week: 8
+
+Then, I removed the rows containing missing values to handle missing data. Because the total number of missing values is very small relative to the dataset size (20 values across 2,000 observations). Removing such a small proportion of the data does not significantly affect the dataset size or analysis. 
