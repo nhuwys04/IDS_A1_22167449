@@ -513,3 +513,4 @@ dim(train)
 dim(test)
 ```
 
+## \textcolor{cyan}{2.2 Logistic regression}
