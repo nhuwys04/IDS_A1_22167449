@@ -418,3 +418,13 @@ This does not fully agree with the earlier choice based on adjusted $R²$, where
 
 The adjusted $R²$ criterion selected the degree 2 model because it provided the best balance between model fit and complexity. The 10-fold cross-validation selected the degree 3 model because it achieved the lowest estimated test MSE. This occurs because adjusted $R²$ evaluates how well the model fits the observed data, whereas cross-validation evaluates how well the model is expected to perform on new unseen data. 
 
+### c)
+
+Cross‑validated MSE is more trustworthy than training $R²$ because it measures how well a model performs on new or unseen data, whereas $R²$ only measures fit on the training data.
+
+Taking my work for the example, Based on adjusted $R²$, the model fit improved from degree 1 (0.0207) to degree 2 (0.0579), but then decreased slightly for degree 3 (0.0567). If model selection were based only on training fit, degree 2 would be chosen. 
+
+However, the 10-fold cross-validation results showed that the estimated test MSE continued to decrease from 119.7000 (degree 1) to 115.1073 (degree 2) to 114.8318 (degree 3). We can see that although the degree 3 model did not achieve the best fit on the training data, it was expected to perform slightly better on unseen data.
+
+
+
