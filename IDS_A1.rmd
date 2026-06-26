@@ -504,13 +504,51 @@ set.seed(D)
 
 # Create an 80% training - 20% test split
 train_index <- sample(1:nrow(learners), 0.8 * nrow(learners))
-train <- learners[train_index, ]
+training <- learners[train_index, ]
 test <- learners[-train_index, ]
 ```
 
 ```{r}
-dim(train)
+dim(training)
 dim(test)
 ```
 
+\newpage
 ## \textcolor{cyan}{2.2 Logistic regression}
+
+### i) Fit a logistic regression
+```{r}
+# Full logistic regression model
+model2 <- glm(completed ~ . - learner_id, data = training, family = binomial)
+summary(model2)
+```
+
+\newpage
+
+| **Significant predictors (5% level)** | **Not significant predictors (5% level)** |
+| ------------------------------------- | ----------------------------------------- |
+| prior_score                           | age                                       |
+| prior_courses                         | videos_watched                            |
+| weekly_hours                          | forum_posts                               |
+| assignments_done                      | support_tickets                           |
+| quiz_avg                              | days_since_signup                         |
+| logins_per_week                       | signup_hour                               |
+| planfree                              | planpremium                               |
+| devicemobile                          | devicetablet                              |
+| email_verifiedyes                     | regionNorth                               |
+|                                       | regionSouth                               |
+|                                       | regionWest                                |
+
+Based on the output, at the 5% significant level
+
+- 9 predictors are significant
+
+- 11 predictors are not significant
+
+Predictors with p-values less than 0.05 are considered statistically significant, while those with p-values greater than 0.05 are considered not statistically significant.
+
+
+
+
+
+
