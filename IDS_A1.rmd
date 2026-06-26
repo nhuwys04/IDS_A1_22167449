@@ -568,6 +568,7 @@ model_final <- glm(
 
 summary(model_final)
 ```
+\
 
 Note: plan and device were retained because at least one level of each factor was statistically significant at the 5% level.
 \
@@ -578,6 +579,19 @@ Justify:
 
 - Region was removed because none of its levels were statistically significant
 
+\newpage
 
+### iii) Odd ratios
+```{r}
+# Odds ratios
+exp(coef(model_final))
+```
 
+**Numeric predictor**: assignments_done (OR = 1.3159)
 
+Holding all other variables constant, each additional assignment completed multiplies the odds of completing the course by 1.316, representing approximately a 31.6% increase in the odds of course completion.
+\
+
+**Categorical level**: email_verifiedyes (OR = 1.7210)
+
+Holding all other variables constant, learners with a verified email have 1.72 times the odds of completing the course compared with learners whose email is not verified.
