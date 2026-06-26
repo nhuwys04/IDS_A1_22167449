@@ -595,3 +595,55 @@ Holding all other variables constant, each additional assignment completed multi
 **Categorical level**: email_verifiedyes (OR = 1.7210)
 
 Holding all other variables constant, learners with a verified email have 1.72 times the odds of completing the course compared with learners whose email is not verified.
+
+### iv) Classification and confusion matrix
+```{r}
+# Predicted probabilities
+prob <- predict(model_final, newdata = test, type = "response")
+
+# Predicted classes using a 0.5 threshold
+pred <- ifelse(prob > 0.5, "yes", "no")
+pred <- factor(pred, levels = c("no", "yes"))
+
+# Confusion matrix
+cm <- table(Predicted = pred, Actual = test$completed)
+cm
+```
+
+Confusion Matrix:
+
+- TP = 106
+
+- TN = 173
+
+- FP = 55
+
+- FN = 61
+\
+
+Accuracy = (TP + TN) / Total
+
+= (106 + 173) / 395
+
+= 0.7063
+
+=> Accuracy: 70.63%
+\
+
+Sensitivity = TP / (TP + FN)
+
+= 106 / (106 + 61)
+
+= 0.6347
+
+=> Sensitivity: 63.47%
+\
+
+Specificity = TN / (TN + FP)
+
+= 173 / (173 + 55)
+
+= 0.7588
+
+=> Specificity: 75.88%
+
