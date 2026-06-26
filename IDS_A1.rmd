@@ -730,3 +730,6 @@ Threshold 0.4
 \
 
 I recommend lowering the threshold from 0.5 to 0.4. A lower threshold classifies more learners as positive, increasing sensitivity while decreasing specificity. Compared with the 0.5 threshold, the number of true positives increases (106 to 130) and false negatives decrease (61 to 37), meaning fewer learners who may require intervention are missed. Although false positives increase (55 to 79), this trade-off is appropriate because the platform prefers to identify at-risk learners even if some learners are incorrectly flagged.
+
+\newpage
+## \textcolor{cyan}{2.3 Cross-validated assessment}
