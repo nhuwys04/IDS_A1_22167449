@@ -15,6 +15,7 @@ knitr::opts_chunk$set(echo = TRUE)
 ## \textcolor{cyan}{1.1 Exploration and data thinking}
 
 ### a) Read data
+
 ```{r}
 #Load data
 energy <- read.csv("energy_homes.csv")
@@ -30,19 +31,19 @@ colSums(is.na(energy))
 
 The dataset:
 
-- 768 rows (observations)
+-   768 rows (observations)
 
-- 12 columns (variables)
+-   12 columns (variables)
 
-- confirmed no missing values
+-   confirmed no missing values
 
 ### b) Matrix
 
 Scatterplot matrix
+
 ```{r}
 pairs(energy[, -1], panel = panel.smooth, gap = 0.6)
 ```
-
 
 ```{r}
 corr <- cor(energy[, -1])
@@ -56,6 +57,7 @@ heatmap(corr,
 \newpage
 
 Correlation matrix
+
 ```{r}
 corr_matrix <- round(cor(energy[, -1])[,"heating_load"], 4)
 corr_matrix
@@ -63,17 +65,15 @@ corr_matrix
 
 Comment:
 
-- Overall Height has the strongest positive linear relationship with Heating Load: r = 0.6466
+-   Overall Height has the strongest positive linear relationship with Heating Load: r = 0.6466
 
-- Orientation virtually have no linear relationship with Heating Load: r = 0.0093
-
+-   Orientation virtually have no linear relationship with Heating Load: r = 0.0093
 
 Overall Height considered the strongest predictor because it has the largest absolute correlation with Heating Load. Besides, Orientation is considered to have essentially no linear relationship because its correlation coefficient is very close to zero.
 
 ### c) Bias - variance
 
-In this dataset, if I built a model using only the strongest predictor, I would expect high bias and low variance. 
-\
+In this dataset, if I built a model using only the strongest predictor, I would expect high bias and low variance.\
 
 Because this is a simple model with only one predictor, it is less sensitive to changes in the data, resulting in low variance. Heating Load depends on multiple predictors. Although the strongest predictor, Overall Height, has the strongest correlation with Heating Load, other predictors such as Relative Compactness also show meaningful relationships with the response. Ignoring other variables makes the model too simple and unable to capture all important patterns in the data, leading to high bias.
 
@@ -82,67 +82,68 @@ Because this is a simple model with only one predictor, it is less sensitive to 
 ## \textcolor{cyan}{1.2 Simple linear and polynomial regression}
 
 ### i) Simple linear regression
+
 ```{r}
 model1 <- lm(heating_load ~ relative_compactness, data = energy)
 summary(model1)
 ```
 
-- Estimated Slope ($\widehat{β}$) = -55.906
+-   Estimated Slope ($\widehat{β}$) = -55.906
 
-- Estimated Intercept ($\widehat{α}$) = 130.871
+-   Estimated Intercept ($\widehat{α}$) = 130.871
 
 Model Equation:
 
-$$\widehat{heating\_load} = \widehat{α} + \widehat{β} * relative\_compactness$$
-$$\widehat{heating\_load} = 130.871 - 55.906 * relative\_compactness$$
+$$\widehat{heating\_load} = \widehat{α} + \widehat{β} * relative\_compactness$$ $$\widehat{heating\_load} = 130.871 - 55.906 * relative\_compactness$$
 
 ### ii) Hypotheses
 
-- **Null (H0)**: There is **no linear relationship** between relative_compactness and heating_load $β$ = 0
+-   **Null (H0)**: There is **no linear relationship** between relative_compactness and heating_load $β$ = 0
 
-- **Alternative (H1)**: There is **a linear relationship** between relative_compactness and heating_load $β ≠$ 0
-\
+-   **Alternative (H1)**: There is **a linear relationship** between relative_compactness and heating_load $β ≠$ 0\
 
 From the results output:
 
-- t-value: -16.85
+-   t-value: -16.85
 
-- p-value: < 2.2e-16
+-   p-value: \< 2.2e-16
 
 \newpage
-Conclusion: p-value < significant level (0.00 < 0.05)
 
-=> Reject H0
+Conclusion: p-value \< significant level (0.00 \< 0.05)
 
-=> Relative Compactness is a statistically significant predictor of Heating Load
-\
+=\> Reject H0
+
+=\> Relative Compactness is a statistically significant predictor of Heating Load\
 
 Interpretation: The estimated slope is ($\widehat{β}$) = -55.906. This means that for every one-unit increase in Relative Compactness, the predicted Heating Load decreases by approximately 55.906 units on average.
 
 ### iii) SE and CI
+
 ```{r}
 confint(model1)
 ```
 
-- The standard error (SE): 3.318
+-   The standard error (SE): 3.318
 
-- The 95% confidence interval: (-62.419, -49.393)
+-   The 95% confidence interval: (-62.419, -49.393)
 
-We are 95% confident that the slope coefficient lies between -62.419 and -49.393
-\
+We are 95% confident that the slope coefficient lies between -62.419 and -49.393\
 
 The confidence interval is relatively narrow, indicating that the slope estimate is reasonably precise. Therefore, the effect of Relative Compactness on Heating Load can be estimated with a good level of confidence.
 
 ### iv) RSE and R_squared
 
-- Residual standard error (RSE): 9.428
+-   Residual standard error (RSE): 9.428
 
-- Multiple R-squared ($R^2$):  0.2704 = 27.04%
+-   Multiple R-squared ($R^2$): 0.2704 = 27.04%
 
 Relative Compactness alone explains 27.04% of the variation in Heating Load, while the remaining 72.96% is explained by other factors and random variation
 
 \newpage
-### v) 
+
+### v)
+
 ```{r}
 par(mfrow=c(2,2))
 plot(model1)
@@ -150,6 +151,7 @@ par(mfrow=c(1,1))
 ```
 
 \newpage
+
 ```{r}
 par(mfrow=c(2,2))
 plot(model1)
@@ -157,18 +159,15 @@ plot(model1)
 
 Residuals vs Fitted:
 
-The residuals are randomly scattered around zero with no clear pattern, suggesting that the linearity assumption is reasonably satisfied.
-\
+The residuals are randomly scattered around zero with no clear pattern, suggesting that the linearity assumption is reasonably satisfied.\
 
 Normal Q-Q:
 
-Most points lie close to the reference line, with slight deviations at the tails. This indicates a minor departure from normality, but no serious violation.
-\
+Most points lie close to the reference line, with slight deviations at the tails. This indicates a minor departure from normality, but no serious violation.\
 
 Scale-Location:
 
-The red trend line is approximately horizontal and the spread of residuals is relatively constant, suggesting that the homoscedasticity assumption is reasonably satisfied.
-\
+The red trend line is approximately horizontal and the spread of residuals is relatively constant, suggesting that the homoscedasticity assumption is reasonably satisfied.\
 
 Comment:
 
@@ -182,8 +181,8 @@ length(unique(energy$glazing_area))
 ```
 
 The task requests polynomial models of orders 1 through 5. Howerver, the predictor glazing_area contains only 4 unique values (0.00, 0.10, 0.25, and 0.40). Therefore, polynomial models of degree 4 and 5 cannot be fitted using poly() (the polynomial degree must be less than the number of unique predictor values).
- 
-=> Only polynomial models of degrees 1 to 3 are compared
+
+=\> Only polynomial models of degrees 1 to 3 are compared
 
 ```{r}
 adj_r2 <- numeric(3)
@@ -211,13 +210,13 @@ for(i in 1:3){
 aic
 ```
 
-- Degree 1: 0.0207
+-   Degree 1: 0.0207
 
-- Degree 2: 0.0579
+-   Degree 2: 0.0579
 
-- Degree 3: 0.0567
+-   Degree 3: 0.0567
 
-=> The degree 2 polynomial model would be retained
+=\> The degree 2 polynomial model would be retained
 
 Among the polynomial models, the degree 2 model performed best. Its adjusted $R²$ increased substantially from 0.0207 to 0.0579 compared with the degree 1 model, indicating that the quadratic term improved the model fit. The degree 3 model was more complex but did not provide any further improvement, as its adjusted $R²$ decreased to 0.0567. In concluded, among the models considered, the degree 2 is the most fitted.
 
@@ -231,15 +230,16 @@ full_model <- lm(heating_load ~ . - home_id, data = energy
 summary(full_model)
 ```
 
-- glazing_distribution: p-value = 0.1773
+-   glazing_distribution: p-value = 0.1773
 
-- window_age: p-value = 0.8577
+-   window_age: p-value = 0.8577
 
-=> Both p-values are greater than 0.05
+=\> Both p-values are greater than 0.05
 
-=> Insignificant at the 5% level
+=\> Insignificant at the 5% level
 
 \newpage
+
 ```{r}
 # Refit model after removing glazing_distribution & window_age
 # Model A
@@ -260,7 +260,9 @@ summary(modelA)
 ```
 
 \newpage
+
 ### b) Model B
+
 ```{r}
 # Model B
 modelB <- lm(heating_load ~
@@ -272,11 +274,11 @@ summary(modelB)
 
 From the output:
 
-- p-value: 0.0035
+-   p-value: 0.0035
 
-=> P-value of interaction term wall_area:glazing_area is less than 0.05
+=\> P-value of interaction term wall_area:glazing_area is less than 0.05
 
-=> The interaction is statistically significant.
+=\> The interaction is statistically significant.
 
 Interpretation:
 
@@ -285,6 +287,7 @@ The interaction coefficient is positive (0.050985), suggesting that as glazing_a
 Physically, the relationship between wall area and heating demand is influenced by the amount of glazing in the building. Buildings with larger glazing areas may experience different heat-loss characteristics, causing wall area to have a greater effect on heating_load.
 
 ### c) Assumption
+
 ```{r}
 par(mfrow=c(2,2))
 plot(modelB)
@@ -294,28 +297,26 @@ Residuals vs Fitted: The residuals are randomly scattered around zero with no st
 
 Normal Q-Q: Most points lie close to the reference line, with only small deviations at the tails.
 
-Scale-Location: The spread of residuals is relatively constant across fitted values and the red trend line is approximately horizontal. 
+Scale-Location: The spread of residuals is relatively constant across fitted values and the red trend line is approximately horizontal.
 
-Residuals vs Leverage: There is no strong evidence of highly influential observations. Most observations have low leverage and appear well within acceptable ranges.
-\
+Residuals vs Leverage: There is no strong evidence of highly influential observations. Most observations have low leverage and appear well within acceptable ranges.\
 
 Comment:
 
 Model B shows no major violations of the regression assumptions. Minor deviations from normality and a few potential outliers are present, but they are unlikely to substantially affect the model's predictions. Therefore, the model appears suitable for prediction and interpretation.
 
 \newpage
+
 ### d) Compare model A and model B
 
 | Metric                  | Model A | Model B |
-| ----------------------- | ------: | ------: |
+|-------------------------|--------:|--------:|
 | Adjusted R²             |  0.9121 |  0.9130 |
 | Residual Standard Error |   3.270 |   3.254 |
 
+Model B performs slightly better than Model A, as it explains a marginally greater proportion of the variation in heating_load and produces slightly smaller prediction errors.\
 
-Model B performs slightly better than Model A, as it explains a marginally greater proportion of the variation in heating_load and produces slightly smaller prediction errors.
-\
-
-Recommendation: Model B 
+Recommendation: Model B
 
 The performance difference between the two models is small. However, Model B is recommended because it provides slightly more accurate heating-load predictions and accounts for the combined effect of wall area and glazing area. This makes the model more informative and better able to represent real building characteristics, while still remaining relatively simple to use.
 
@@ -327,10 +328,13 @@ $$ Student\ ID: 22167449 $$
 D <- 449
 set.seed(D)
 ```
-=> D = 449
+
+=\> D = 449
 
 ### a) Cross - validation
+
 D = 449
+
 ```{r}
 
 library(boot)
@@ -381,11 +385,11 @@ set.seed(449)
 cv.glm(energy, modelB_glm, K = 10)$delta
 ```
 
-- The estimated test MSE for Model A: 10.86235
+-   The estimated test MSE for Model A: 10.86235
 
-- The estimated test MSE for Model B: 10.76552
+-   The estimated test MSE for Model B: 10.76552
 
-### b) 
+### b)
 
 As noted in Question 1.2 vi), glazing_area contains only 4 unique values. Therefore, polynomial models of degree 4 and 5 cannot be fitted using poly(), so 10-fold cross-validation was applied only to degrees 1 to 3.
 
@@ -403,35 +407,36 @@ cv_poly
 
 The 10-fold cross-validation MSE values are:
 
-- Degree 1: 119.7000
+-   Degree 1: 119.7000
 
-- Degree 2: 115.1073
+-   Degree 2: 115.1073
 
-- Degree 3: 114.8318
+-   Degree 3: 114.8318
 
-=> The lowest CV MSE is obtained by the degree 3 model
+=\> The lowest CV MSE is obtained by the degree 3 model
 
-=> Cross-validation selects the degree 3 polynomial model
-\
+=\> Cross-validation selects the degree 3 polynomial model\
 
 This does not fully agree with the earlier choice based on adjusted $R²$, where degree 2 was selected.
 
-The adjusted $R²$ criterion selected the degree 2 model because it provided the best balance between model fit and complexity. The 10-fold cross-validation selected the degree 3 model because it achieved the lowest estimated test MSE. This occurs because adjusted $R²$ evaluates how well the model fits the observed data, whereas cross-validation evaluates how well the model is expected to perform on new unseen data. 
+The adjusted $R²$ criterion selected the degree 2 model because it provided the best balance between model fit and complexity. The 10-fold cross-validation selected the degree 3 model because it achieved the lowest estimated test MSE. This occurs because adjusted $R²$ evaluates how well the model fits the observed data, whereas cross-validation evaluates how well the model is expected to perform on new unseen data.
 
 ### c)
 
 Cross‑validated MSE is more trustworthy than training $R²$ because it measures how well a model performs on new or unseen data, whereas $R²$ only measures fit on the training data.
 
-Taking my work for the example, Based on adjusted $R²$, the model fit improved from degree 1 (0.0207) to degree 2 (0.0579), but then decreased slightly for degree 3 (0.0567). If model selection were based only on training fit, degree 2 would be chosen. 
+Taking my work for the example, Based on adjusted $R²$, the model fit improved from degree 1 (0.0207) to degree 2 (0.0579), but then decreased slightly for degree 3 (0.0567). If model selection were based only on training fit, degree 2 would be chosen.
 
 However, the 10-fold cross-validation results showed that the estimated test MSE continued to decrease from 119.7000 (degree 1) to 115.1073 (degree 2) to 114.8318 (degree 3). We can see that although the degree 3 model did not achieve the best fit on the training data, it was expected to perform slightly better on unseen data.
 
 \newpage
+
 # \textcolor{blue}{Question 2 - Classification}
 
 ## \textcolor{cyan}{2.1 Cleaning and splitting}
 
 ### a) Data checking
+
 ```{r}
 #Load data
 uncleaned_learners <- read.csv("learners.csv", na.strings = c("", "NA"))
@@ -454,18 +459,20 @@ learners <- na.omit(uncleaned_learners)
 sum(is.na(learners))
 ```
 
-The dataset contains 25 missing values in 3 columns: 
+The dataset contains 25 missing values in 3 columns:
 
-- quiz_avg: 12
+-   quiz_avg: 12
 
-- logins_per_week: 8
+-   logins_per_week: 8
 
-- device: 5
+-   device: 5
 
-Then, I removed the rows containing missing values to handle missing data. Because the total number of missing values is very small relative to the dataset size (25 values across 2000 observations). Removing such a small proportion of the data does not significantly affect the dataset size or analysis. 
+Then, I removed the rows containing missing values to handle missing data. Because the total number of missing values is very small relative to the dataset size (25 values across 2000 observations). Removing such a small proportion of the data does not significantly affect the dataset size or analysis.
 
 \newpage
+
 ### b)
+
 ```{r}
 # Convert categorical variables to factors
 learners$plan <- factor(learners$plan)
@@ -484,12 +491,11 @@ table(learners$completed)
 prop.table(table(learners$completed))
 ```
 
-- No: 1127 (0.5706)
+-   No: 1127 (0.5706)
 
-- Yes: 848 (0.4294)
+-   Yes: 848 (0.4294)
 
-The dataset is reasonably balanced, with 57.06% of learners not completing the course and 42.94% completing it.
-\
+The dataset is reasonably balanced, with 57.06% of learners not completing the course and 42.94% completing it.\
 
 Class balance is important because a severely imbalanced dataset can produce misleadingly high accuracy if a classifier predicts only the majority class. If the class proportions are reasonably balanced, evaluation measures such as the confusion matrix, accuracy, sensitivity, and specificity are more informative for assessing model performance.
 
@@ -514,9 +520,11 @@ dim(test)
 ```
 
 \newpage
+
 ## \textcolor{cyan}{2.2 Logistic regression}
 
 ### i) Fit a logistic regression
+
 ```{r}
 # Full logistic regression model
 model2 <- glm(completed ~ . - learner_id, data = training, family = binomial)
@@ -526,29 +534,29 @@ summary(model2)
 \newpage
 
 | **Significant predictors (5% level)** | **Not significant predictors (5% level)** |
-| ------------------------------------- | ----------------------------------------- |
-| prior_score                           | age                                       |
-| prior_courses                         | videos_watched                            |
-| weekly_hours                          | forum_posts                               |
-| assignments_done                      | support_tickets                           |
-| quiz_avg                              | days_since_signup                         |
-| logins_per_week                       | signup_hour                               |
-| planfree                              | planpremium                               |
-| devicemobile                          | devicetablet                              |
-| email_verifiedyes                     | regionNorth                               |
-|                                       | regionSouth                               |
-|                                       | regionWest                                |
+|----------------------------------|--------------------------------------|
+| prior_score | age |
+| prior_courses | videos_watched |
+| weekly_hours | forum_posts |
+| assignments_done | support_tickets |
+| quiz_avg | days_since_signup |
+| logins_per_week | signup_hour |
+| planfree | planpremium |
+| devicemobile | devicetablet |
+| email_verifiedyes | regionNorth |
+|  | regionSouth |
+|  | regionWest |
 
 Based on the output, at the 5% significant level
 
-- 9 predictors are significant
+-   9 predictors are significant
 
-- 11 predictors are not significant
+-   11 predictors are not significant
 
 Predictors with p-values less than 0.05 are considered statistically significant, while those with p-values greater than 0.05 are considered not statistically significant.
 
-
 ### ii) Final model
+
 ```{r}
 # Final model after removing
 model_final <- glm(
@@ -568,20 +576,21 @@ model_final <- glm(
 
 summary(model_final)
 ```
+
 \
 
-Note: plan and device were retained because at least one level of each factor was statistically significant at the 5% level.
-\
+Note: plan and device were retained because at least one level of each factor was statistically significant at the 5% level.\
 
-Justify: 
+Justify:
 
-- Age, videos_watched, forum_posts, support_tickets, days_since_signup, and signup_hour were removed because they were not statistically significant at the 5% level (p > 0.05)
+-   Age, videos_watched, forum_posts, support_tickets, days_since_signup, and signup_hour were removed because they were not statistically significant at the 5% level (p \> 0.05)
 
-- Region was removed because none of its levels were statistically significant
+-   Region was removed because none of its levels were statistically significant
 
 \newpage
 
 ### iii) Odd ratios
+
 ```{r}
 # Odds ratios
 exp(coef(model_final))
@@ -589,14 +598,14 @@ exp(coef(model_final))
 
 **Numeric predictor**: assignments_done (OR = 1.3159)
 
-Holding all other variables constant, each additional assignment completed multiplies the odds of completing the course by 1.316, representing approximately a 31.6% increase in the odds of course completion.
-\
+Holding all other variables constant, each additional assignment completed multiplies the odds of completing the course by 1.316, representing approximately a 31.6% increase in the odds of course completion.\
 
 **Categorical level**: email_verifiedyes (OR = 1.7210)
 
 Holding all other variables constant, learners with a verified email have 1.72 times the odds of completing the course compared with learners whose email is not verified.
 
 ### iv) Classification and confusion matrix
+
 ```{r}
 # Predicted probabilities
 prob <- predict(model_final, newdata = test, type = "response")
@@ -612,14 +621,13 @@ cm
 
 Confusion Matrix:
 
-- TP = 106
+-   TP = 106
 
-- TN = 173
+-   TN = 173
 
-- FP = 55
+-   FP = 55
 
-- FN = 61
-\
+-   FN = 61\
 
 Accuracy = (TP + TN) / Total
 
@@ -627,7 +635,7 @@ Accuracy = (TP + TN) / Total
 
 = 0.7063
 
-=> Accuracy: 70.63%
+=\> Accuracy: 70.63%
 \
 
 Sensitivity = TP / (TP + FN)
@@ -636,7 +644,7 @@ Sensitivity = TP / (TP + FN)
 
 = 0.6347
 
-=> Sensitivity: 63.47%
+=\> Sensitivity: 63.47%
 \
 
 Specificity = TN / (TN + FP)
@@ -645,9 +653,11 @@ Specificity = TN / (TN + FP)
 
 = 0.7588
 
-=> Specificity: 75.88%
+=\> Specificity: 75.88%
+\
 
 ### v) ROC curve and AUC
+
 ```{r}
 library(pROC)
 
@@ -660,17 +670,17 @@ plot(roc_model, col = "blue", lwd = 2, main = "ROC Curve")
 
 The ROC curve lies well above the diagonal reference line, indicating that the final logistic regression model performs substantially better than random guessing. The curve approaches the upper-left corner, suggesting a good trade-off between sensitivity and specificity across different classification thresholds.
 
-
 ```{r}
 # AUC
 auc(roc_model)
 ```
 
-- AUC = 0.7987
+-   AUC = 0.7987
 
 Because the dataset is reasonably balanced, accuracy is an informative metric. However, it evaluates the model at only one classification threshold (0.5). AUC provides additional information by measuring the model's ability to distinguish between completers and non-completers across all possible thresholds.
 
 \newpage
+
 ### vi) Recommendation
 
 ```{r}
@@ -691,7 +701,6 @@ cm_04 <- table(Predicted = pred_04, Actual = test$completed)
 cm_04
 ```
 
-
 ```{r}
 # Alternative threshold = 0.6
 pred_06 <- ifelse(prob > 0.6, "yes", "no")
@@ -711,30 +720,31 @@ cm_07
 ```
 
 \newpage
+
 Threshold 0.5
 
-- Sensitivity = 63.47%
+-   Sensitivity = 63.47%
 
-- Specificity = 75.88%
-\
+-   Specificity = 75.88%\
 
 Threshold 0.4
 
-- Sensitivity = 130 / (130 + 37) = 77.84%
+-   Sensitivity = 130 / (130 + 37) = 77.84%
 
-- Specificity = 149 / (149 + 79) = 65.35%
+-   Specificity = 149 / (149 + 79) = 65.35%
 
 **"Would rather catch at-risk learners than avoid the occasional false alarm"**
 
-**=> Threshold 0.4 is the most suitable**
-\
+**=\> Threshold 0.4 is the most suitable**\
 
 I recommend lowering the threshold from 0.5 to 0.4. A lower threshold classifies more learners as positive, increasing sensitivity while decreasing specificity. Compared with the 0.5 threshold, the number of true positives increases (106 to 130) and false negatives decrease (61 to 37), meaning fewer learners who may require intervention are missed. Although false positives increase (55 to 79), this trade-off is appropriate because the platform prefers to identify at-risk learners even if some learners are incorrectly flagged.
 
 \newpage
+
 ## \textcolor{cyan}{2.3 Cross-validated assessment}
 
 ### a) 10-fold cros-validation
+
 ```{r}
 library(boot)
 
@@ -768,8 +778,32 @@ cv_result <- cv.glm(data = learners_cv, glmfit = model_cv, cost = cost, K = 10)
 cv_result$delta
 ```
 
-- Cross-validated misclassification rate = 0.2835
+-   Cross-validated misclassification rate = 0.2835
 
-=> The model is expected to misclassify approximately 28.35% of observations on unseen data
+=\> The model is expected to misclassify approximately 28.35% of observations on unseen data
+
+### b) Comparison
+
+In 2.2 iv): Test error = 0.2937 = 29.37% (*Test error = 1 - Accuracy = 1 - 0.7063)
+\
+
+In 2.3 a): 10-fold CV error = 0.2835 = 28.35%
+\
+
+Comparison:
+
+- Single-split test error: 29.37%
+
+- 10-fold CV error: 28.35%
+
+=> Gap: 29.37 - 28.35 = 1.02%
+
+=> Very small
+
+These two estimates are very similar, suggesting that the original 80/20 train-test split was reasonably representative of the full dataset.
+\
+
+A large gap between the two error estimates would indicate that the single train-test split was either particularly lucky or unlucky, making it a less reliable estimate of the model's true performance on unseen data.
+
 
 
