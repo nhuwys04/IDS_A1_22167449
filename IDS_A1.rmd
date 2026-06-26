@@ -733,3 +733,41 @@ I recommend lowering the threshold from 0.5 to 0.4. A lower threshold classifies
 
 \newpage
 ## \textcolor{cyan}{2.3 Cross-validated assessment}
+
+### 10-fold cros-validation
+```{r}
+library(boot)
+
+# Convert response to numeric (0 = no, 1 = yes)
+learners_cv <- learners
+learners_cv$completed <- ifelse(learners_cv$completed == "yes", 1, 0)
+
+# Final logistic regression model
+model_cv <- glm(
+  completed ~ prior_score +
+    prior_courses +
+    weekly_hours +
+    assignments_done +
+    quiz_avg +
+    logins_per_week +
+    plan +
+    device +
+    email_verified,
+  data = learners_cv,
+  family = binomial
+)
+
+# Misclassification error function
+cost <- function(r, pi = 0) {mean(abs(r - (pi > 0.5)))}
+
+# 10-fold cross-validation
+set.seed(D)
+cv_result <- cv.glm(data = learners_cv, glmfit = model_cv, cost = cost, K = 10)
+
+# Cross-validated misclassification rate
+cv_result$delta
+```
+
+- Cross-validated misclassification rate = 0.2835
+
+=> The model is expected to misclassify approximately 28.35% of observations on unseen data
