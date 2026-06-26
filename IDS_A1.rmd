@@ -734,7 +734,7 @@ I recommend lowering the threshold from 0.5 to 0.4. A lower threshold classifies
 \newpage
 ## \textcolor{cyan}{2.3 Cross-validated assessment}
 
-### 10-fold cros-validation
+### a) 10-fold cros-validation
 ```{r}
 library(boot)
 
@@ -771,3 +771,5 @@ cv_result$delta
 - Cross-validated misclassification rate = 0.2835
 
 => The model is expected to misclassify approximately 28.35% of observations on unseen data
+
+
