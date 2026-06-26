@@ -548,6 +548,35 @@ Based on the output, at the 5% significant level
 Predictors with p-values less than 0.05 are considered statistically significant, while those with p-values greater than 0.05 are considered not statistically significant.
 
 
+### ii) Final model
+```{r}
+# Final model after removing
+model_final <- glm(
+  completed ~
+    prior_score +
+    prior_courses +
+    weekly_hours +
+    assignments_done +
+    quiz_avg +
+    logins_per_week +
+    plan +
+    device +
+    email_verified,
+  data = training,
+  family = binomial
+)
+
+summary(model_final)
+```
+
+Note: plan and device were retained because at least one level of each factor was statistically significant at the 5% level.
+\
+
+Justify: 
+
+- Age, videos_watched, forum_posts, support_tickets, days_since_signup, and signup_hour were removed because they were not statistically significant at the 5% level (p > 0.05)
+
+- Region was removed because none of its levels were statistically significant
 
 
 
