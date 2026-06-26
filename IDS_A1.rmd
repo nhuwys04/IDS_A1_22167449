@@ -647,3 +647,25 @@ Specificity = TN / (TN + FP)
 
 => Specificity: 75.88%
 
+### v) ROC curve and AUC
+```{r}
+library(pROC)
+
+# ROC curve
+roc_model <- roc(test$completed, prob)
+
+# Plot ROC curve
+plot(roc_model, col = "blue", lwd = 2, main = "ROC Curve")
+```
+
+The ROC curve lies well above the diagonal reference line, indicating that the final logistic regression model performs substantially better than random guessing. The curve approaches the upper-left corner, suggesting a good trade-off between sensitivity and specificity across different classification thresholds.
+
+
+```{r}
+# AUC
+auc(roc_model)
+```
+
+- AUC = 0.7987
+
+Because the dataset is reasonably balanced, accuracy is an informative metric. However, it evaluates the model at only one classification threshold (0.5). AUC provides additional information by measuring the model's ability to distinguish between completers and non-completers across all possible thresholds.
