@@ -669,3 +669,64 @@ auc(roc_model)
 - AUC = 0.7987
 
 Because the dataset is reasonably balanced, accuracy is an informative metric. However, it evaluates the model at only one classification threshold (0.5). AUC provides additional information by measuring the model's ability to distinguish between completers and non-completers across all possible thresholds.
+
+\newpage
+### vi) Recommendation
+
+```{r}
+# Alternative threshold = 0.3
+pred_03 <- ifelse(prob > 0.3, "yes", "no")
+pred_03 <- factor(pred_03, levels = c("no", "yes"))
+
+cm_03 <- table(Predicted = pred_03, Actual = test$completed)
+cm_03
+```
+
+```{r}
+# Alternative threshold = 0.4
+pred_04 <- ifelse(prob > 0.4, "yes", "no")
+pred_04 <- factor(pred_04, levels = c("no", "yes"))
+
+cm_04 <- table(Predicted = pred_04, Actual = test$completed)
+cm_04
+```
+
+
+```{r}
+# Alternative threshold = 0.6
+pred_06 <- ifelse(prob > 0.6, "yes", "no")
+pred_06 <- factor(pred_06, levels = c("no", "yes"))
+
+cm_06 <- table(Predicted = pred_06, Actual = test$completed)
+cm_06
+```
+
+```{r}
+# Alternative threshold = 0.7
+pred_07 <- ifelse(prob > 0.7, "yes", "no")
+pred_07 <- factor(pred_07, levels = c("no", "yes"))
+
+cm_07 <- table(Predicted = pred_07, Actual = test$completed)
+cm_07
+```
+
+\newpage
+Threshold 0.5
+
+- Sensitivity = 63.47%
+
+- Specificity = 75.88%
+\
+
+Threshold 0.4
+
+- Sensitivity = 130 / (130 + 37) = 77.84%
+
+- Specificity = 149 / (149 + 79) = 65.35%
+
+**"Would rather catch at-risk learners than avoid the occasional false alarm"**
+
+**=> Threshold 0.4 is the most suitable**
+\
+
+I recommend lowering the threshold from 0.5 to 0.4. A lower threshold classifies more learners as positive, increasing sensitivity while decreasing specificity. Compared with the 0.5 threshold, the number of true positives increases (106 to 130) and false negatives decrease (61 to 37), meaning fewer learners who may require intervention are missed. Although false positives increase (55 to 79), this trade-off is appropriate because the platform prefers to identify at-risk learners even if some learners are incorrectly flagged.
