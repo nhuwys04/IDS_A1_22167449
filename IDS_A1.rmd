@@ -782,6 +782,7 @@ cv_result$delta
 
 =\> The model is expected to misclassify approximately 28.35% of observations on unseen data
 
+\newpage
 ### b) Comparison
 
 In 2.2 iv): Test error = 0.2937 = 29.37% (*Test error = 1 - Accuracy = 1 - 0.7063)
@@ -796,7 +797,7 @@ Comparison:
 
 - 10-fold CV error: 28.35%
 
-=> Gap: 29.37 - 28.35 = 1.02%
+=> Gap: 29.37% - 28.35% = 1.02%
 
 => Very small
 
@@ -805,5 +806,6 @@ These two estimates are very similar, suggesting that the original 80/20 train-t
 
 A large gap between the two error estimates would indicate that the single train-test split was either particularly lucky or unlucky, making it a less reliable estimate of the model's true performance on unseen data.
 
+### c) Explanation
 
-
+Cross-validation is especially useful because the dataset is reasonably large and has a fairly balanced class distribution. Instead of relying on a single train-test split, 10-fold cross-validation uses all observations for both training and validation across different folds, providing a more reliable and stable estimate of the model's performance while reducing the effect of a lucky or unlucky split.
