@@ -25,8 +25,8 @@ dim(energy)
 str(energy)
 summary(energy)
 
-# Check if there are any mising values in each column
-colSums(is.na(energy))
+# Check if there are any mising values
+sum(is.na(energy))
 ```
 
 The dataset:
@@ -65,17 +65,17 @@ corr_matrix
 
 Comment:
 
--   Overall Height has the strongest positive linear relationship with Heating Load: r = 0.6466
+-   overall_height has the strongest positive linear relationship with heating_load: r = 0.6466
 
--   Orientation virtually have no linear relationship with Heating Load: r = 0.0093
+-   orientation virtually have no linear relationship with heating_load: r = 0.0093
 
-Overall Height considered the strongest predictor because it has the largest absolute correlation with Heating Load. Besides, Orientation is considered to have essentially no linear relationship because its correlation coefficient is very close to zero.
+Overall Height considered the strongest predictor because it has the largest absolute correlation with Heating Load. And Orientation is considered to have no linear relationship because its correlation coefficient is very close to 0.
 
 ### c) Bias - variance
 
 In this dataset, if I built a model using only the strongest predictor, I would expect high bias and low variance.\
 
-Because this is a simple model with only one predictor, it is less sensitive to changes in the data, resulting in low variance. Heating Load depends on multiple predictors. Although the strongest predictor, Overall Height, has the strongest correlation with Heating Load, other predictors such as Relative Compactness also show meaningful relationships with the response. Ignoring other variables makes the model too simple and unable to capture all important patterns in the data, leading to high bias.
+Because this is a simple model with only 1 predictor, it is less sensitive to changes in the data, resulting in low variance. And Heating Load depends on multiple predictors. Although the Overall Height has the strongest correlation with Heating Load, other predictors such as Relative Compactness,... also show meaningful relationships with the response. Ignoring other variables makes the model too simple and unable to capture all important patterns in the data, which causes high bias.
 
 \newpage
 
@@ -98,9 +98,9 @@ $$\widehat{heating\_load} = \widehat{α} + \widehat{β} * relative\_compactness$
 
 ### ii) Hypotheses
 
--   **Null (H0)**: There is **no linear relationship** between relative_compactness and heating_load $β$ = 0
+-   Null Hypothesis (H0): There is no linear relationship between relative_compactness and heating_load $β$ = 0
 
--   **Alternative (H1)**: There is **a linear relationship** between relative_compactness and heating_load $β ≠$ 0\
+-   Alternative Hypothesis (H1): There is a linear relationship between relative_compactness and heating_load $β ≠$ 0\
 
 From the results output:
 
@@ -126,11 +126,11 @@ confint(model1)
 
 -   The standard error (SE): 3.318
 
--   The 95% confidence interval: (-62.419, -49.393)
+-   The 95% confidence interval (CI): (-62.419, -49.393)
 
 We are 95% confident that the slope coefficient lies between -62.419 and -49.393\
 
-The confidence interval is relatively narrow, indicating that the slope estimate is reasonably precise. Therefore, the effect of Relative Compactness on Heating Load can be estimated with a good level of confidence.
+The confidence interval is relatively narrow so the slope estimate is reasonably precise. For that, the effect of Relative Compactness on Heating Load can be estimated with a good level of confidence.
 
 ### iv) RSE and R_squared
 
@@ -138,54 +138,58 @@ The confidence interval is relatively narrow, indicating that the slope estimate
 
 -   Multiple R-squared ($R^2$): 0.2704 = 27.04%
 
-Relative Compactness alone explains 27.04% of the variation in Heating Load, while the remaining 72.96% is explained by other factors and random variation
+Relative Compactness alone explains 27.04% of the variation in Heating Load, while the remaining 72.96% is explained by other factors and random variation.\
 
-\newpage
+Using this single predictor is not adequate for design decisions because one prediction cannot explain most of the changes and many other important variables are still missing.
 
-### v)
-
-```{r}
-par(mfrow=c(2,2))
-plot(model1)
-par(mfrow=c(1,1))
-```
-
-\newpage
-
+### v) Assumption
 ```{r}
 par(mfrow=c(2,2))
 plot(model1)
 ```
 
-Residuals vs Fitted:
+1. Residuals vs Fitted
 
-The residuals are randomly scattered around zero with no clear pattern, suggesting that the linearity assumption is reasonably satisfied.\
+- Assumption checked: Linearity
 
-Normal Q-Q:
+- In this model, the residuals are randomly scattered around zero with no clear curved pattern.
 
-Most points lie close to the reference line, with slight deviations at the tails. This indicates a minor departure from normality, but no serious violation.\
+=> Satified the linearity assumption
+\
 
-Scale-Location:
+2. Q-Q Residuals
 
-The red trend line is approximately horizontal and the spread of residuals is relatively constant, suggesting that the homoscedasticity assumption is reasonably satisfied.\
+- Assumption checked: Normality of the residuals
 
-Comment:
+- In this model, most of the residuals lie close to the reference line, with only slight deviations at the tails.
 
-Overall, there are no major violations of the regression assumptions. Although there are minor deviations from normality and a few potential outliers, they do not appear to significantly affect the model. Therefore, the simple linear regression model is reasonably appropriate for this analysis.
+=> The residuals appear normally distributed
+
+=> Satisfied the assumption
+\
+
+3. Scale–Location
+
+- Assumption checked: Constant variance / homoscedasticity
+
+- In this model, the residuals have a fairly consistent spread across the fitted values, and the red trend line is approximately horizontal.
+
+=> Satisfied the constant variance assumption
 
 ### vi) Polynomial regressions
 
 ```{r}
+# Check unique values of glazing_area
 sort(unique(energy$glazing_area))
 length(unique(energy$glazing_area))
 ```
 
-The task requests polynomial models of orders 1 through 5. Howerver, the predictor glazing_area contains only 4 unique values (0.00, 0.10, 0.25, and 0.40). Therefore, polynomial models of degree 4 and 5 cannot be fitted using poly() (the polynomial degree must be less than the number of unique predictor values).
+The assignment requires fitting polynomial models of degrees 1 through 5. However, the predictor glazing_area has only four unique values (0.0, 0.1, 0.25, 0.4). As a result, polynomial models of degree 4 and 5 cannot be fitted using poly(), since the polynomial degree must be less than the number of unique predictor values.
 
-=\> Only polynomial models of degrees 1 to 3 are compared
+**=\> Only polynomial models of degrees 1 to 3 are compared**
 
 ```{r}
-adj_r2 <- numeric(3)
+adj_r2 <- rep(0, 3)
 
 for(i in 1:3){
   model <- lm(heating_load ~ poly(glazing_area, i), data = energy)
@@ -193,21 +197,6 @@ for(i in 1:3){
 }
 
 adj_r2
-```
-
-```{r}
-aic <- numeric(3)
-
-for(i in 1:3){
-  model <- lm(
-    heating_load ~ poly(glazing_area, i),
-    data = energy
-  )
-
-  aic[i] <- AIC(model)
-}
-
-aic
 ```
 
 -   Degree 1: 0.0207
@@ -218,15 +207,15 @@ aic
 
 =\> The degree 2 polynomial model would be retained
 
-Among the polynomial models, the degree 2 model performed best. Its adjusted $R²$ increased substantially from 0.0207 to 0.0579 compared with the degree 1 model, indicating that the quadratic term improved the model fit. The degree 3 model was more complex but did not provide any further improvement, as its adjusted $R²$ decreased to 0.0567. In concluded, among the models considered, the degree 2 is the most fitted.
+Among the polynomial models, the degree 2 model performed best. Its adjusted $R²$ increased from 0.0207 to 0.0579 compared with the degree 1 model, indicating that the quadratic term improved the model fit. The degree 3 model did not provide any further improvement, as its adjusted $R²$ decreased to 0.0567. In concluded, among the models considered, the degree 2 is the most fitted.
 
 ## \textcolor{cyan}{1.3 Multiple regression and an interaction}
 
 ### a) Model A
 
 ```{r}
-full_model <- lm(heating_load ~ . - home_id, data = energy
-)
+# Full model with all predictors for checking
+full_model <- lm(heating_load ~ . - home_id, data = energy)
 summary(full_model)
 ```
 
@@ -238,24 +227,15 @@ summary(full_model)
 
 =\> Insignificant at the 5% level
 
+=> Removing
+
 \newpage
 
 ```{r}
-# Refit model after removing glazing_distribution & window_age
+# Refit model after removing glazing_distribution and window_age
 # Model A
-
-modelA <- lm(
-  heating_load ~
-    relative_compactness +
-    surface_area +
-    wall_area +
-    roof_area +
-    overall_height +
-    orientation +
-    glazing_area +
-    wall_insul_rating,
-  data = energy
-)
+modelA <- lm(heating_load ~ relative_compactness + surface_area + wall_area + roof_area +
+    overall_height + orientation + glazing_area + wall_insul_rating, data = energy)
 summary(modelA)
 ```
 
@@ -264,11 +244,11 @@ summary(modelA)
 ### b) Model B
 
 ```{r}
+# Add in the interaction term wall_area:glazing_area
 # Model B
 modelB <- lm(heating_load ~
     relative_compactness + surface_area + wall_area + roof_area + overall_height +
-    orientation + glazing_area + wall_insul_rating + wall_area:glazing_area, data = energy
-)
+    orientation + glazing_area + wall_insul_rating + wall_area:glazing_area, data = energy)
 summary(modelB)
 ```
 
@@ -282,9 +262,9 @@ From the output:
 
 Interpretation:
 
-The interaction coefficient is positive (0.050985), suggesting that as glazing_area increases, the impact of wall_area on heating_load becomes stronger.
+The interaction coefficient is positive (0.050985), so the glazing_area increases, and the impact of wall_area on heating_load becomes larger.
 
-Physically, the relationship between wall area and heating demand is influenced by the amount of glazing in the building. Buildings with larger glazing areas may experience different heat-loss characteristics, causing wall area to have a greater effect on heating_load.
+Physically, glass conducts heat much more readily than walls so it will allow cold outdoor air to influence the indoor temperature more easily and letting indoor heat escape faster. Walls, resist heat transfer much better. Therefore, a building with a larger glazing area generally requires more heating energy than one with less glazing. We can easily see that the impact of wall area on heating load changes depending on the amount of glazing, because these two building features work together to influence heat loss.
 
 ### c) Assumption
 
@@ -293,17 +273,23 @@ par(mfrow=c(2,2))
 plot(modelB)
 ```
 
-Residuals vs Fitted: The residuals are randomly scattered around zero with no strong systematic pattern.
+Q-Q Residuals: The residuals closely follow the reference line, with only slight deviations at the tails. This suggests that the normality assumption is reasonably satisfied. These minor departures are unlikely to have a substantial impact on the model's prediction accuracy.
 
-Normal Q-Q: Most points lie close to the reference line, with only small deviations at the tails.
+=> Satified
+\
 
-Scale-Location: The spread of residuals is relatively constant across fitted values and the red trend line is approximately horizontal.
+Residuals vs Fitted: The residuals are generally scattered randomly around zero, although there is a slight pattern at higher fitted values. 
 
-Residuals vs Leverage: There is no strong evidence of highly influential observations. Most observations have low leverage and appear well within acceptable ranges.\
+=> Reasonably satisfied
+\
 
-Comment:
+Scale-Location: The Scale-Location plot shows a slight increase in the spread of the residuals as the fitted values increase, indicating a minor departure from the constant variance assumption. 
 
-Model B shows no major violations of the regression assumptions. Minor deviations from normality and a few potential outliers are present, but they are unlikely to substantially affect the model's predictions. Therefore, the model appears suitable for prediction and interpretation.
+=> Minor departure
+
+=> Predictions for buildings with higher heating loads may be slightly less precise than predictions for buildings with lower heating loads.
+\
+
 
 \newpage
 
@@ -314,11 +300,31 @@ Model B shows no major violations of the regression assumptions. Minor deviation
 | Adjusted R²             |  0.9121 |  0.9130 |
 | Residual Standard Error |   3.270 |   3.254 |
 
-Model B performs slightly better than Model A, as it explains a marginally greater proportion of the variation in heating_load and produces slightly smaller prediction errors.\
 
-Recommendation: Model B
+Adjusted $R²$: 
 
-The performance difference between the two models is small. However, Model B is recommended because it provides slightly more accurate heating-load predictions and accounts for the combined effect of wall area and glazing area. This makes the model more informative and better able to represent real building characteristics, while still remaining relatively simple to use.
+- Model B > Model A
+
+- Gap: 0.9130 - 0.9121 = 0.0009
+
+- => Explains slightly more variation in heating load
+\
+
+RSE:
+
+- Model B < Model A
+
+- Gap: 3.270 - 3.254 = 0.016
+
+- => Has slightly smaller prediction errors
+\
+
+**Recommendation: Model B**
+
+Although the performance difference between the 2 models is small, Model B is recommended because it provides more accurate predictions of heating load. This is because Model B considers the combined effect of wall area and glazing area (wall_area:glazing_area). As explained in 1.3 b), the effect of wall area on heating load depends on the amount of glazing, as these two building features work together to determine the amount of heat loss from a building. Hence,  Model B better reflects the real characteristics of buildings and provides more information for the prediction process.
+
+=> Support project managers make more reliable design decisions
+
 
 ## \textcolor{cyan}{1.4 Honest model comparison by cross-validation}
 
@@ -336,62 +342,38 @@ set.seed(D)
 D = 449
 
 ```{r}
-
-library(boot)
-
-set.seed(449)
-cv.glm(energy, modelA, K = 10)$delta
-
-set.seed(449)
-cv.glm(energy, modelB, K = 10)$delta
+# Refit Models A and B for using glm()
+# Model A
+modelA_glm <- glm(heating_load ~ relative_compactness + surface_area + wall_area + roof_area +
+    overall_height + orientation + glazing_area + wall_insul_rating, data = energy)
+  
+# Model B
+modelB_glm <- glm(heating_load ~
+    relative_compactness + surface_area + wall_area + roof_area + overall_height +
+    orientation + glazing_area + wall_insul_rating + wall_area:glazing_area, data = energy)
 ```
 
 ```{r}
-modelA_glm <- glm(
-  heating_load ~
-    relative_compactness +
-    surface_area +
-    wall_area +
-    roof_area +
-    overall_height +
-    orientation +
-    glazing_area +
-    wall_insul_rating,
-  data = energy
-)
-
-modelB_glm <- glm(
-  heating_load ~
-    relative_compactness +
-    surface_area +
-    wall_area +
-    roof_area +
-    overall_height +
-    orientation +
-    glazing_area +
-    wall_insul_rating +
-    wall_area:glazing_area,
-  data = energy
-)
-```
-
-```{r}
+# Estimate the CV MSE
 library(boot)
 
+# Model A
 set.seed(449)
 cv.glm(energy, modelA_glm, K = 10)$delta
 
+# Model B
 set.seed(449)
 cv.glm(energy, modelB_glm, K = 10)$delta
+
 ```
 
 -   The estimated test MSE for Model A: 10.86235
 
 -   The estimated test MSE for Model B: 10.76552
 
-### b)
+### b) Comparing
 
-As noted in Question 1.2 vi), glazing_area contains only 4 unique values. Therefore, polynomial models of degree 4 and 5 cannot be fitted using poly(), so 10-fold cross-validation was applied only to degrees 1 to 3.
+As noted in 1.2 vi), glazing_area contains only 4 unique values. Therefore, polynomial models of degree 4 and 5 cannot be fitted using poly(), so 10-fold cross-validation was applied only to degrees 1 to 3
 
 ```{r}
 D <- 449
@@ -417,17 +399,19 @@ The 10-fold cross-validation MSE values are:
 
 =\> Cross-validation selects the degree 3 polynomial model\
 
-This does not fully agree with the earlier choice based on adjusted $R²$, where degree 2 was selected.
+This does not agree with the earlier choice based on adjusted $R²$, where degree 2 was selected.
 
 The adjusted $R²$ criterion selected the degree 2 model because it provided the best balance between model fit and complexity. The 10-fold cross-validation selected the degree 3 model because it achieved the lowest estimated test MSE. This occurs because adjusted $R²$ evaluates how well the model fits the observed data, whereas cross-validation evaluates how well the model is expected to perform on new unseen data.
 
-### c)
+### c) Explanation
 
 Cross‑validated MSE is more trustworthy than training $R²$ because it measures how well a model performs on new or unseen data, whereas $R²$ only measures fit on the training data.
 
-Taking my work for the example, Based on adjusted $R²$, the model fit improved from degree 1 (0.0207) to degree 2 (0.0579), but then decreased slightly for degree 3 (0.0567). If model selection were based only on training fit, degree 2 would be chosen.
+Taking my work for the example, Based on adjusted $R²$, the model fit improved from degree 1 (0.0207) to degree 2 (0.0579), but then decreased for degree 3 (0.0567). If model selection were based only on training fit, degree 2 would be chosen.
 
-However, the 10-fold cross-validation results showed that the estimated test MSE continued to decrease from 119.7000 (degree 1) to 115.1073 (degree 2) to 114.8318 (degree 3). We can see that although the degree 3 model did not achieve the best fit on the training data, it was expected to perform slightly better on unseen data.
+However, the 10-fold cross-validation results showed that the estimated test MSE continued to decrease from 119.7000 (degree 1) to 115.1073 (degree 2) to 114.8318 (degree 3). We can see that although the degree 3 model did not achieve the best fit on the training data, it was expected to perform better on unseen data.
+
+A model that achieves lower error on unseen data is better at capturing the true underlying pattern rather than noise in the training set, making it more reliable for real-world predictions. 
 
 \newpage
 
@@ -635,8 +619,7 @@ Accuracy = (TP + TN) / Total
 
 = 0.7063
 
-=\> Accuracy: 70.63%
-\
+=\> Accuracy: 70.63%\
 
 Sensitivity = TP / (TP + FN)
 
@@ -644,8 +627,7 @@ Sensitivity = TP / (TP + FN)
 
 = 0.6347
 
-=\> Sensitivity: 63.47%
-\
+=\> Sensitivity: 63.47%\
 
 Specificity = TN / (TN + FP)
 
@@ -653,8 +635,7 @@ Specificity = TN / (TN + FP)
 
 = 0.7588
 
-=\> Specificity: 75.88%
-\
+=\> Specificity: 75.88%\
 
 ### v) ROC curve and AUC
 
@@ -783,26 +764,24 @@ cv_result$delta
 =\> The model is expected to misclassify approximately 28.35% of observations on unseen data
 
 \newpage
+
 ### b) Comparison
 
-In 2.2 iv): Test error = 0.2937 = 29.37% (*Test error = 1 - Accuracy = 1 - 0.7063)
-\
+In 2.2 iv): Test error = 0.2937 = 29.37% (\*Test error = 1 - Accuracy = 1 - 0.7063)\
 
-In 2.3 a): 10-fold CV error = 0.2835 = 28.35%
-\
+In 2.3 a): 10-fold CV error = 0.2835 = 28.35%\
 
 Comparison:
 
-- Single-split test error: 29.37%
+-   Single-split test error: 29.37%
 
-- 10-fold CV error: 28.35%
+-   10-fold CV error: 28.35%
 
-=> Gap: 29.37% - 28.35% = 1.02%
+=\> Gap: 29.37% - 28.35% = 1.02%
 
-=> Very small
+=\> Very small
 
-These two estimates are very similar, suggesting that the original 80/20 train-test split was reasonably representative of the full dataset.
-\
+These two estimates are very similar, suggesting that the original 80/20 train-test split was reasonably representative of the full dataset.\
 
 A large gap between the two error estimates would indicate that the single train-test split was either particularly lucky or unlucky, making it a less reliable estimate of the model's true performance on unseen data.
 
