@@ -880,4 +880,115 @@ Cross-validation:
 
 An insignificant variable can sometimes slightly improve the training fit because the model has one extra parameter to fit random noise in the training data. However, those random patterns usually do not generalise, so test performance does not improve.
 
+\newpage
+# \textcolor{blue}{Appendices}
+
+## \textcolor{cyan}{Appendix A: Heatmap of Predictor Correlations}
+
+```{r}
+corr <- cor(energy[, -1])
+
+heatmap(corr,
+        symm = TRUE,
+        cexRow = 0.8,
+        cexCol = 0.8)
+```
+
+\newpage
+## \textcolor{cyan}{Appendix B: Calculating Sensitivity and Specificity for Thresholds}
+
+**Threshold 0.3**
+
+Sensitivity = TP / (TP + FN)
+
+=  143 / (143 + 24)
+
+= 0.8563
+
+=\> Sensitivity: 85.63%\
+
+Specificity = TN / (TN + FP)
+
+= 126 / (126 + 102)
+
+= 0.5526
+
+=\> Specificity: 55.26%\
+
+
+**Threshold 0.4**
+
+Sensitivity = TP / (TP + FN)
+
+= 130 / (130 +37)
+
+= 0.7784
+
+=\> Sensitivity: 77.84%\
+
+Specificity = TN / (TN + FP)
+
+= 149 / (149 +79)
+
+= 0.6535
+
+=\> Specificity: 65.35%\
+
+
+**Threshold 0.5** In 2.2 iv)
+
+Sensitivity = TP / (TP + FN)
+
+= 106 / (106 + 61)
+
+= 0.6347
+
+=\> Sensitivity: 63.47%\
+
+Specificity = TN / (TN + FP)
+
+= 173 / (173 + 55)
+
+= 0.7588
+
+=\> Specificity: 75.88%\
+
+
+**Threshold 0.6**
+
+Sensitivity = TP / (TP + FN)
+
+= 84 / (84 + 83)
+
+= 0.5030
+
+=\> Sensitivity: 50.30%\
+
+Specificity = TN / (TN + FP)
+
+= 200 / (200 + 28)
+
+= 0.8772
+
+=\> Specificity: 87.72%\
+
+
+**Threshold 0.7**
+
+Sensitivity = TP / (TP + FN)
+
+= 58 / (58 + 109)
+
+= 0.3473
+
+=\> Sensitivity: 34.73%\
+
+Specificity = TN / (TN + FP)
+
+= 218 / (218 + 10)
+
+= 0.9561
+
+=\> Specificity: 95.61%\
+
 
