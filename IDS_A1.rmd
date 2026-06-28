@@ -786,3 +786,36 @@ As a result, cross-validation uses all the data for both training and validation
 ## \textcolor{cyan}{a) One-paragraph executive summary}
 
 The most useful finding was that interactions between related predictors can better reflect the real behaviour of buildings than analysing each predictor separately. For example, including the interaction between wall area and glazing area improved the model performance, with the adjusted R² increasing from 0.9121 to 0.9130 and the RSE decreasing from 3.270 to 3.254. If only the individual effects of predictors were considered, the combined effect between related building features could be overlooked. In real life, the effect of wall area on heating load depends on the amount of glazing because glass transfers heat much more readily than walls. However, a limitation of the model is the presence of slight heteroscedasticity, meaning that the prediction errors are not consistent across all values of heating load. In practice, this implies that while the model performs well on average, its predictions become less reliable for buildings with higher heating demands, where the variability of errors increases. 
+\
+
+## \textcolor{cyan}{b) Reproducibility statement}
+
+My Student ID: 22167449
+
+=> Personalised seed (D): 449
+\
+
+The personalised seed (D = 449) was used in the following parts of the assignment:
+
+- Question 1.4 a): 10-fold cross-validation for comparing Model A and Model B
+
+- Question 1.4 b): 10-fold cross-validation for selecting the polynomial degree
+
+- Question 2.2: Creating the 80% training and 20% test split
+
+- Question 2.3 a): 10-fold cross-validation for estimating the misclassification rate of the final logistic regression model
+\
+
+The seed affected:
+
+- The allocation of observations to the training and test sets in Question 2.2
+
+- The allocation of observations to the cross-validation folds in 1.4 a), 1.4 b), and 2.3 a)
+
+=> The estimated model coefficients, predictions, confusion matrix, accuracy, sensitivity, specificity, ROC curve, AUC, threshold comparison, and cross-validation errors may vary slightly
+\
+
+**Someone could reproduce my exact results by using the same datasets, running the same R code in the same order, and setting the same seed to D = 449 before every random process.**
+\
+
+If another student used their own set.seed(D), the train–test split and the cross-validation folds would be different. As a result, the estimated coefficients, confusion matrix, accuracy, sensitivity, specificity, AUC, and cross-validation errors might change slightly. However, the overall conclusions would be expected to remain similar because the same data, models, and analysis procedures are used.
