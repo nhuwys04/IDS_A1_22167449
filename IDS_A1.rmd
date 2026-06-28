@@ -469,11 +469,11 @@ table(learners$completed)
 prop.table(table(learners$completed))
 ```
 
--   No: 1127 (0.5706)
+-   No:  0.5706 = 57.06% (1127 learners)
 
--   Yes: 848 (0.4294)
+-   Yes: 0.4294 = 42.94% (848 learners)
 
-The dataset is reasonably balanced, with 57.06% of learners not completing the course and 42.94% completing it.\
+**The dataset is reasonably balanced, with 57.06% of learners not completing the course and 42.94% completing it**\
 
 Class balance is important because a severely imbalanced dataset can produce misleadingly high accuracy if a classifier predicts only the majority class. If the class proportions are reasonably balanced, evaluation measures such as the confusion matrix, accuracy, sensitivity, and specificity are more informative for assessing model performance.
 
@@ -990,5 +990,4 @@ Specificity = TN / (TN + FP)
 = 0.9561
 
 =\> Specificity: 95.61%\
-
 
