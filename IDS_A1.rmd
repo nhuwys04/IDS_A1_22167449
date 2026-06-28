@@ -783,3 +783,6 @@ As a result, cross-validation uses all the data for both training and validation
 \newpage
 # \textcolor{blue}{Question 3 - Synthesis and Reproducibility}
 
+## \textcolor{cyan}{a) One-paragraph executive summary}
+
+The most useful finding was that interactions between related predictors can better reflect the real behaviour of buildings than analysing each predictor separately. For example, including the interaction between wall area and glazing area improved the model performance, with the adjusted R² increasing from 0.9121 to 0.9130 and the RSE decreasing from 3.270 to 3.254. If only the individual effects of predictors were considered, the combined effect between related building features could be overlooked. In real life, the effect of wall area on heating load depends on the amount of glazing because glass transfers heat much more readily than walls. However, a limitation of the model is the presence of slight heteroscedasticity, meaning that the prediction errors are not consistent across all values of heating load. In practice, this implies that while the model performs well on average, its predictions become less reliable for buildings with higher heating demands, where the variability of errors increases. 
