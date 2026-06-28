@@ -779,3 +779,7 @@ Cross-validation is especially useful here because the dataset is large and rela
 \
 
 As a result, cross-validation uses all the data for both training and validation across different folds, providing a more reliable and less variable estimate of model performance. This reduces the risk of relying on a single "lucky" or "unlucky" split.
+
+\newpage
+# \textcolor{blue}{Question 3 - Synthesis and Reproducibility}
+
