@@ -25,7 +25,7 @@ dim(energy)
 str(energy)
 summary(energy)
 
-# Check if there are any mising values
+# Check if there are any missing values
 sum(is.na(energy))
 ```
 
@@ -371,7 +371,7 @@ cv.glm(energy, modelB_glm, K = 10)$delta
 
 -   The estimated test MSE for Model B: 10.76552
 
-### b) Comparing
+### b) Comparison
 
 As noted in 1.2 vi), glazing_area contains only 4 unique values. Therefore, polynomial models of degree 4 and 5 cannot be fitted using poly(), so 10-fold cross-validation was applied only to degrees 1 to 3
 
@@ -428,7 +428,7 @@ uncleaned_learners <- read.csv("learners.csv", na.strings = c("", "NA"))
 #Read data
 str(uncleaned_learners)
 
-# Check if there are any mising values in each column
+# Check the missing values in each column
 colSums(is.na(uncleaned_learners))
 
 # Total missing values
@@ -439,7 +439,7 @@ sum(is.na(uncleaned_learners))
 # Remove rows have missing values
 learners <- na.omit(uncleaned_learners)
 
-# Check data
+# Check data after removing rows
 sum(is.na(learners))
 ```
 
@@ -455,7 +455,7 @@ Then, I removed the rows containing missing values to handle missing data. Becau
 
 \newpage
 
-### b)
+### b) Converting categorical variables to factors
 
 ```{r}
 # Convert categorical variables to factors
@@ -465,7 +465,7 @@ learners$region <- factor(learners$region)
 learners$email_verified <- factor(learners$email_verified)
 learners$completed <- factor(learners$completed)
 
-# Check variable types
+# Check again the variable types
 str(learners)
 
 # Counts
@@ -492,8 +492,12 @@ $$ Student\ ID: 22167449 $$
 D <- 449
 set.seed(D)
 
-# Create an 80% training - 20% test split
-train_index <- sample(1:nrow(learners), 0.8 * nrow(learners))
+# Create an 80% training – 20% test split
+set.seed(449)
+train_index <- sample(nrow(learners),
+                      size = 0.8 * nrow(learners),
+                      replace = FALSE)
+
 training <- learners[train_index, ]
 test <- learners[-train_index, ]
 ```
@@ -543,33 +547,19 @@ Predictors with p-values less than 0.05 are considered statistically significant
 
 ```{r}
 # Final model after removing
-model_final <- glm(
-  completed ~
-    prior_score +
-    prior_courses +
-    weekly_hours +
-    assignments_done +
-    quiz_avg +
-    logins_per_week +
-    plan +
-    device +
-    email_verified,
-  data = training,
-  family = binomial
-)
+model_final <- glm(completed ~ prior_score + prior_courses + weekly_hours + assignments_done +
+    quiz_avg + logins_per_week + plan + device + email_verified, data = training, family = binomial)
 
 summary(model_final)
 ```
 
-\
-
-Note: plan and device were retained because at least one level of each factor was statistically significant at the 5% level.\
-
 Justify:
 
--   Age, videos_watched, forum_posts, support_tickets, days_since_signup, and signup_hour were removed because they were not statistically significant at the 5% level (p \> 0.05)
+-   Age, videos_watched, forum_posts, support_tickets, days_since_signup, signup_hour were removed because they were not statistically significant at the 5% level (p-value \> 0.05)
 
 -   Region was removed because none of its levels were statistically significant
+
+- *Note: plan and device were retained because at least one level of each factor was statistically significant at the 5% level*
 
 \newpage
 
@@ -582,7 +572,7 @@ exp(coef(model_final))
 
 **Numeric predictor**: assignments_done (OR = 1.3159)
 
-Holding all other variables constant, each additional assignment completed multiplies the odds of completing the course by 1.316, representing approximately a 31.6% increase in the odds of course completion.\
+Holding all other variables constant, each additional assignment completed multiplies the odds of completing the course by 1.316, representing approximately a 31.59% increase in the odds of course completion.\
 
 **Categorical level**: email_verifiedyes (OR = 1.7210)
 
@@ -599,8 +589,8 @@ pred <- ifelse(prob > 0.5, "yes", "no")
 pred <- factor(pred, levels = c("no", "yes"))
 
 # Confusion matrix
-cm <- table(Predicted = pred, Actual = test$completed)
-cm
+confusion_matrix <- table(Predicted = pred, Actual = test$completed)
+confusion_matrix
 ```
 
 Confusion Matrix:
@@ -642,14 +632,10 @@ Specificity = TN / (TN + FP)
 ```{r}
 library(pROC)
 
-# ROC curve
-roc_model <- roc(test$completed, prob)
-
 # Plot ROC curve
+roc_model <- roc(test$completed, prob)
 plot(roc_model, col = "blue", lwd = 2, main = "ROC Curve")
 ```
-
-The ROC curve lies well above the diagonal reference line, indicating that the final logistic regression model performs substantially better than random guessing. The curve approaches the upper-left corner, suggesting a good trade-off between sensitivity and specificity across different classification thresholds.
 
 ```{r}
 # AUC
@@ -658,7 +644,10 @@ auc(roc_model)
 
 -   AUC = 0.7987
 
-Because the dataset is reasonably balanced, accuracy is an informative metric. However, it evaluates the model at only one classification threshold (0.5). AUC provides additional information by measuring the model's ability to distinguish between completers and non-completers across all possible thresholds.
+The dataset is reasonably balanced, so accuracy is still an informative metric. However, accuracy evaluates the model at only 1 classification threshold, which in this case is 0.5. If the threshold changes, the accuracy may also change because the numbers of predicted “yes” and “no” learners will change. 
+\
+
+In contrast, the AUC of 0.7987 provides additional information by measuring the model’s ability to distinguish between completers and non-completers across all possible thresholds. This tells the platform that the model has reasonably good overall separation ability, not just acceptable accuracy at 1 chosen threshold.
 
 \newpage
 
@@ -669,8 +658,8 @@ Because the dataset is reasonably balanced, accuracy is an informative metric. H
 pred_03 <- ifelse(prob > 0.3, "yes", "no")
 pred_03 <- factor(pred_03, levels = c("no", "yes"))
 
-cm_03 <- table(Predicted = pred_03, Actual = test$completed)
-cm_03
+confusion_matrix_03 <- table(Predicted = pred_03, Actual = test$completed)
+confusion_matrix_03
 ```
 
 ```{r}
@@ -678,8 +667,8 @@ cm_03
 pred_04 <- ifelse(prob > 0.4, "yes", "no")
 pred_04 <- factor(pred_04, levels = c("no", "yes"))
 
-cm_04 <- table(Predicted = pred_04, Actual = test$completed)
-cm_04
+confusion_matrix_04 <- table(Predicted = pred_04, Actual = test$completed)
+confusion_matrix_04
 ```
 
 ```{r}
@@ -687,8 +676,8 @@ cm_04
 pred_06 <- ifelse(prob > 0.6, "yes", "no")
 pred_06 <- factor(pred_06, levels = c("no", "yes"))
 
-cm_06 <- table(Predicted = pred_06, Actual = test$completed)
-cm_06
+confusion_matrix_06 <- table(Predicted = pred_06, Actual = test$completed)
+confusion_matrix_06
 ```
 
 ```{r}
@@ -696,29 +685,34 @@ cm_06
 pred_07 <- ifelse(prob > 0.7, "yes", "no")
 pred_07 <- factor(pred_07, levels = c("no", "yes"))
 
-cm_07 <- table(Predicted = pred_07, Actual = test$completed)
-cm_07
+confusion_matrix_07 <- table(Predicted = pred_07, Actual = test$completed)
+confusion_matrix_07
 ```
 
 \newpage
 
-Threshold 0.5
+"Would rather catch at-risk learners than avoid the occasional false alarm"
 
--   Sensitivity = 63.47%
+- => maximizing sensitivity is more important than minimizing false positives
 
--   Specificity = 75.88%\
+- => on the ROC curve, selecting points higher and moving to the right
 
-Threshold 0.4
+- => higher sensitivity (more true positives), lower specificity (more false positives)
 
--   Sensitivity = 130 / (130 + 37) = 77.84%
+**=> Lower the threshold 0.5**
 
--   Specificity = 149 / (149 + 79) = 65.35%
+This is because lowering the threshold makes the model more likely to classify observations as positive, allowing it to identify more at-risk learners. As a result, sensitivity increases, the model more correctly captures a larger proportion of true positive cases. However, this comes at a cost, specificity decreases, as the model will also produce more false positives, incorrectly classifying some non-risk learners as at-risk.
+\
 
-**"Would rather catch at-risk learners than avoid the occasional false alarm"**
+| **Threshold** | **Sensitivity** | **Specificity** |
+|---------|-----------|-----------|
+| 0.3 | 0.8563 | 0.5526 |
+| 0.4 | 0.7784 | 0.6535 |
+| **0.5** | **0.6347** | **0.7588** |
+| 0.6 | 0.5030 | 0.8772 |
+| 0.7 | 0.3473 | 0.9561 |
 
-**=\> Threshold 0.4 is the most suitable**\
-
-I recommend lowering the threshold from 0.5 to 0.4. A lower threshold classifies more learners as positive, increasing sensitivity while decreasing specificity. Compared with the 0.5 threshold, the number of true positives increases (106 to 130) and false negatives decrease (61 to 37), meaning fewer learners who may require intervention are missed. Although false positives increase (55 to 79), this trade-off is appropriate because the platform prefers to identify at-risk learners even if some learners are incorrectly flagged.
+* *Instead of using a single threshold, multiple thresholds are compared to highlight the trade-off between sensitivity and specificity. Lower thresholds increase sensitivity but decrease specificity, while higher thresholds have the opposite effect.*
 
 \newpage
 
@@ -734,32 +728,22 @@ learners_cv <- learners
 learners_cv$completed <- ifelse(learners_cv$completed == "yes", 1, 0)
 
 # Final logistic regression model
-model_cv <- glm(
-  completed ~ prior_score +
-    prior_courses +
-    weekly_hours +
-    assignments_done +
-    quiz_avg +
-    logins_per_week +
-    plan +
-    device +
-    email_verified,
-  data = learners_cv,
-  family = binomial
-)
+model_cv <- glm(completed ~ prior_score + prior_courses + weekly_hours +
+    assignments_done + quiz_avg + logins_per_week + plan + device +
+    email_verified, data = learners_cv, family = binomial)
 
 # Misclassification error function
 cost <- function(r, pi = 0) {mean(abs(r - (pi > 0.5)))}
 
 # 10-fold cross-validation
-set.seed(D)
+set.seed(449)
 cv_result <- cv.glm(data = learners_cv, glmfit = model_cv, cost = cost, K = 10)
 
 # Cross-validated misclassification rate
 cv_result$delta
 ```
 
--   Cross-validated misclassification rate = 0.2835
+-   Cross-validated misclassification rate (CV error) = 0.2835
 
 =\> The model is expected to misclassify approximately 28.35% of observations on unseen data
 
@@ -767,7 +751,7 @@ cv_result$delta
 
 ### b) Comparison
 
-In 2.2 iv): Test error = 0.2937 = 29.37% (\*Test error = 1 - Accuracy = 1 - 0.7063)\
+In 2.2 iv): Test error = 0.2937 = 29.37% *(Test error = 1 - Accuracy = 1 - 0.7063 = 0.2937)*\
 
 In 2.3 a): 10-fold CV error = 0.2835 = 28.35%\
 
@@ -781,10 +765,17 @@ Comparison:
 
 =\> Very small
 
-These two estimates are very similar, suggesting that the original 80/20 train-test split was reasonably representative of the full dataset.\
+These 2 estimates are very similar, so that the original 80/20 train-test split was reasonably representative of the full dataset.\
 
-A large gap between the two error estimates would indicate that the single train-test split was either particularly lucky or unlucky, making it a less reliable estimate of the model's true performance on unseen data.
+If there were a large gap between them, this would indicate that the earlier data split may not have been representative of the full dataset. It may have been a "lucky" or "unlucky" split, causing the model's true performance on unseen data to be overestimated or underestimated.
 
 ### c) Explanation
 
-Cross-validation is especially useful because the dataset is reasonably large and has a fairly balanced class distribution. Instead of relying on a single train-test split, 10-fold cross-validation uses all observations for both training and validation across different folds, providing a more reliable and stable estimate of the model's performance while reducing the effect of a lucky or unlucky split.
+- Large dataset size: 1975 learners
+
+- Fairly balanced class distribution: 57.06% not completing, 42.94% completing
+
+Cross-validation is especially useful here because the dataset is large and relatively balanced. Since there are many observations, the data can be divided into multiple folds while still providing representative subsets. Moreover, the class distribution is fairly balanced, so each fold is likely to contain a similar proportion of both classes, leading to more stable evaluation results.
+\
+
+As a result, cross-validation uses all the data for both training and validation across different folds, providing a more reliable and less variable estimate of model performance. This reduces the risk of relying on a single "lucky" or "unlucky" split.
